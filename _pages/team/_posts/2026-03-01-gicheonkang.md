@@ -33,6 +33,11 @@ My research lies at the intersection of multimodal AI and robotics. Specifically
 ### Recent Publications <span style="font-size: 16px; display: inline;"><a href="/publications">[Full List]</a></span>
 
 <ul id="pub">
+  
+  <li>Seongjun Jeong, Junghyun Kim, Gi-Cheon Kang†, Byoung-Tak Zhang†,
+    <a href="https://arxiv.org/pdf/2610.24767">DialogMem: Evaluating Dialogue-Grounded Embodied Memory in 3D Environments</a>,
+    in AAAI 2027
+  </li>
 
   <li>Junghyun Kim*, Ngseo Kim*, ChungWoo Lee, Seoyeon Lee, Woo-Jeong Baek, Adam Zhou, Chip Huyen, Jun-Ki Lee†, Gi-Cheon Kang†, Byoung-Tak Zhang†,
     <a href="https://arxiv.org/pdf/2609.37165">Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead</a>,
