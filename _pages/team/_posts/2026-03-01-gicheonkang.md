@@ -24,6 +24,8 @@ My research lies at the intersection of multimodal AI and robotics. Specifically
 ### News
 
 <ul id="news-list">
+  <li>[December 2026] One paper is accepted to AAAI 2027.</li>
+  <li>[September 2026] One paper is accepted to CoRL 2026.</li>
   <li>[May 2026] I gave a talk at Korea Institute of Science and Technology (KIST).</li>
   <li>[March 2026] I'm joining as an Assistant Professor of Software at Ajou University.</li>
 </ul>
