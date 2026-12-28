@@ -4,59 +4,10 @@ layout: page
 permalink: /team/
 ---
 
-<h2 class="mb-3"><a id="staff"></a>Faculty</h2>
+{% include team_section.html title="Faculty" category="faculty" %}
+{% include team_section.html title="PhD Students" category="phd" sort="joined" %}
+{% include team_section.html title="Master Students" category="master" sort="joined" %}
+{% include team_section.html title="Interns" category="intern" sort="joined" %}
 
-{% assign members = site.posts | where: 'category', 'faculty'%}
-<ul class="list-unstyled">
-<div class="row">
-{% for member in members%}
-    {% assign ncols = 2 %}
-    {% assign i = forloop.index0 | modulo: ncols %}
-        <div class="col">
-            {%- include team_member.html -%}
-        </div>
-    {% if i == 1 %}
-        </div><div class="row">
-    {% endif %}
-{% endfor %}
-</div>
-</ul>
+<h4 class="mb-3" id="alumni"><a href="{{ '/alumni' | relative_url }}">Lab Alumni</a></h4>
 
-<h2 class="mb-3"><a id="student"></a>Master Students</h2>
-
-{% assign members = site.posts | where: 'category', 'master' | sort: 'joined'%}
-<ul class="list-unstyled">
-<div class="row">
-{% for member in members%}
-    {% assign ncols = 2 %}
-    {% assign i = forloop.index0 | modulo: ncols %}
-        <div class="col">
-            {%- include team_member.html -%}
-        </div>
-    {% if i == 1 %}
-        </div><div class="row">
-    {% endif %}
-{% endfor %}
-</div>
-</ul>
-
-<!-- Students -->
-<h2 class="mb-3"><a id="alumni"></a>Interns</h2>
-{% assign members = site.posts | where: 'category', 'intern' | sort: 'joined' %}
-<ul class="list-unstyled">
-<div class="row">
-{% for member in members%}
-    {% assign ncols = 2 %}
-    {% assign i = forloop.index0 | modulo: ncols %}
-        <div class="col">
-            {%- include team_member.html -%}
-        </div>
-    {% if i == 1 %}
-        </div><div class="row">
-    {% endif %}
-{% endfor %}
-</div>
-</ul>
-
-<!-- Alumni -->
-<h4 class="mb-3"><a id="alumni" href="/alumni">Lab Alumni</a></h4>

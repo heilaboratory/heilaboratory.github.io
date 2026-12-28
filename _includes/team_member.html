@@ -1,12 +1,12 @@
-<li class="media mb-5">
-    <img class="align-self-center mr-3" 
-         src="/assets/images/team/{{ member.image }}" 
-         style="width: 140px; height: 140px; object-fit: cover; object-position: center top; border-radius: 50%;" 
+<div class="media mb-5">
+    <img class="align-self-center mr-3"
+         src="/assets/images/team/{{ member.image }}"
+         style="width: 140px; height: 140px; object-fit: cover; object-position: center top; border-radius: 50%;"
          alt="{{ member.title }}">
 
     <div class="media-body">
       <h5 class="mt-0"><a href="{{ member.url }}">{{ member.title }}</a></h5>
-      <p>{{member.role}}<br><a target="_blank" href="mailto:{{member.email}}">{{member.email}}</a></p>
+      <p>{{ member.role }}<br><a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
       {%- include team_member_social.html -%}
     </div>
-</li>
+</div>

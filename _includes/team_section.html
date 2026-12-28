@@ -1,0 +1,15 @@
+{% assign members = site.posts | where: 'category', include.category %}
+{% if include.sort %}
+  {% assign members = members | sort: include.sort %}
+{% endif %}
+
+{% if members.size > 0 %}
+<h2 class="mb-5" id="{{ include.category }}">{{ include.title }}</h2>
+<div class="row">
+  {% for member in members %}
+    <div class="col-12 col-md-6">
+      {%- include team_member.html -%}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
