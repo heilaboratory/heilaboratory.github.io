@@ -1,6 +1,6 @@
 ---
 layout: member
-category: student
+category: intern
 title: 'Hyung-Ju Lee'
 image: 'hyung_ju_lee.jpg'
 role: Intern
