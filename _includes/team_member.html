@@ -6,7 +6,7 @@
 
     <div class="media-body">
       <h5 class="mt-0"><a href="{{ member.url }}">{{ member.title }}</a></h5>
-      <p>{{ member.role }}<br><a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      <p>{{ member.role }}{% if member.email %}<br><a href="mailto:{{ member.email }}">{{ member.email }}</a>{% endif %}</p>
       {%- include team_member_social.html -%}
     </div>
 </div>

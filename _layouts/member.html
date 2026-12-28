@@ -12,9 +12,9 @@ layout: default
     <div class="col-md-8 col-sm-6 col-12 profile-info">
         <h5 class="mt-0"><a href="{{ page.url }}">{{ page.title }}</a></h5>
         <p>
-            {{page.role}}<br>
-            {{page.affiliation}}<br>
-            <a target="_blank" href="mailto:{{page.email}}">{{page.email}}</a>
+            {{ page.role }}
+            {% if page.affiliation %}<br>{{ page.affiliation }}{% endif %}
+            {% if page.email %}<br><a href="mailto:{{ page.email }}">{{ page.email }}</a>{% endif %}
         </p>
         {%- include team_member_social.html member=page -%}
     </div>
