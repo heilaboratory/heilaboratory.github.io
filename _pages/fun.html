@@ -1,0 +1,165 @@
+---
+title: Fun
+layout: page
+permalink: /fun/
+---
+
+<style>
+.fun-stage {
+  position: relative;
+  height: 65vh;
+  max-height: 620px;
+  min-height: 240px;
+  background: #f5f5f5;
+}
+@media (max-width: 575.98px) {
+  .fun-stage { height: 42vh; }
+}
+.fun-media, .fun-media > * {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.fun-media > img, .fun-media > video { object-fit: contain; }
+.fun-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 24px;
+}
+.fun-caption { flex: 1; margin: 0 12px; text-align: center; }
+.fun-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #0A6B65;
+  font-size: 22px;
+}
+.fun-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+.fun-thumb {
+  position: relative;
+  display: block;
+  padding-top: 100%;
+  overflow: hidden;
+  background: #e5e5e5;
+  opacity: .65;
+}
+.fun-thumb:hover, .fun-thumb.active { opacity: 1; }
+.fun-thumb.active { outline: 3px solid #0A6B65; }
+.fun-thumb img, .fun-thumb video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.fun-thumb.is-video::after {
+  content: "\25B6\FE0E";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-size: 15px;
+  line-height: 36px;
+  text-align: center;
+}
+</style>
+
+<div id="fun-viewer" hidden>
+  <div class="fun-stage"><div class="fun-media" id="fun-media"></div></div>
+  <div class="fun-bar">
+    <button type="button" class="fun-arrow" id="fun-prev" aria-label="Previous">&#10094;</button>
+    <div class="fun-caption" id="fun-caption" aria-live="polite"></div>
+    <button type="button" class="fun-arrow" id="fun-next" aria-label="Next">&#10095;</button>
+  </div>
+</div>
+
+<div class="fun-thumbs">
+{% for item in site.data.fun %}
+  {% if item.youtube %}
+  <a class="fun-thumb is-video" data-type="youtube" data-id="{{ item.youtube }}" data-caption="{{ item.caption | escape }}" aria-label="{{ item.caption | escape }}" href="https://www.youtube.com/watch?v={{ item.youtube }}">
+    {% if item.thumb %}<img src="{{ item.thumb | relative_url }}" alt="" loading="lazy">{% else %}<img src="https://i.ytimg.com/vi/{{ item.youtube }}/hqdefault.jpg" alt="" loading="lazy">{% endif %}
+  </a>
+  {% elsif item.video %}
+  <a class="fun-thumb is-video" data-type="video" data-caption="{{ item.caption | escape }}" aria-label="{{ item.caption | escape }}" href="{{ item.video | relative_url }}">
+    {% if item.thumb %}<img src="{{ item.thumb | relative_url }}" alt="" loading="lazy">{% else %}<video src="{{ item.video | relative_url }}#t=1" preload="metadata" muted playsinline tabindex="-1"></video>{% endif %}
+  </a>
+  {% elsif item.image %}
+  <a class="fun-thumb" data-type="image" data-caption="{{ item.caption | escape }}" aria-label="{{ item.caption | escape }}" href="{{ item.image | relative_url }}">
+    <img src="{{ item.thumb | default: item.image | relative_url }}" alt="" loading="lazy">
+  </a>
+  {% endif %}
+{% endfor %}
+</div>
+
+<script>
+(function () {
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.fun-thumb'));
+  if (!thumbs.length) return;
+  var viewer = document.getElementById('fun-viewer');
+  var media = document.getElementById('fun-media');
+  var caption = document.getElementById('fun-caption');
+  var current = 0;
+
+  function show(index, play) {
+    current = (index + thumbs.length) % thumbs.length;
+    var t = thumbs[current], el;
+    if (t.dataset.type === 'youtube') {
+      el = document.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.id + '?rel=0' + (play ? '&autoplay=1' : '');
+      el.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      el.referrerPolicy = 'strict-origin-when-cross-origin';
+      el.title = t.dataset.caption;
+    } else if (t.dataset.type === 'video') {
+      el = document.createElement('video');
+      el.src = t.href;
+      el.controls = true;
+      el.playsInline = true;
+      el.autoplay = play;
+    } else {
+      el = document.createElement('img');
+      el.src = t.href;
+      el.alt = t.dataset.caption;
+    }
+    // Stop the previous video before replacing it.
+    var old = media.querySelector('video');
+    if (old) old.pause();
+    media.innerHTML = '';
+    media.appendChild(el);
+    caption.textContent = t.dataset.caption;
+    thumbs.forEach(function (x, i) { x.classList.toggle('active', i === current); });
+  }
+
+  thumbs.forEach(function (t, i) {
+    t.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i, true);
+      if (viewer.getBoundingClientRect().top < 0) viewer.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  document.getElementById('fun-prev').addEventListener('click', function () { show(current - 1, true); });
+  document.getElementById('fun-next').addEventListener('click', function () { show(current + 1, true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowLeft') show(current - 1, true);
+    if (e.key === 'ArrowRight') show(current + 1, true);
+  });
+
+  viewer.hidden = false;
+  show(0, false);
+})();
+</script>

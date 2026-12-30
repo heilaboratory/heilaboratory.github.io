@@ -1,0 +1,24 @@
+# Fun 페이지에 올릴 사진/동영상 목록입니다. 위에 있는 항목이 먼저 나옵니다.
+#
+# 사진:       - image: /assets/images/fun/파일이름.jpg
+#               caption: "Lab Retreat, Feb 2027"
+#
+# YouTube:    - youtube: 영상ID        (youtube.com/watch?v= 뒤의 11글자)
+#               caption: "..."
+#
+# mp4 파일:   - video: /assets/videos/파일이름.mp4
+#               caption: "..."
+#
+# thumb: /assets/images/fun/작은이미지.jpg 를 더하면 썸네일을 따로 지정할 수 있습니다. (선택)
+
+#- video: /assets/videos/cliprt_overview.mp4
+#  caption: "CLIP-RT"
+
+#- video: /assets/videos/prograsp_overview.mp4
+#  caption: "PROGrasp"
+
+- image: /assets/images/fun/261228.jpeg
+  caption: "Annual project review: done! 🫡"
+
+- image: /assets/images/fun/261223.jpeg
+  caption: "HEI Lab at KSC 2026! Hand signs included"
